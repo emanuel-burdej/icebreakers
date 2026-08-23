@@ -1,29 +1,49 @@
 # Ice Breakers
 
+**[emanuel-burdej.github.io/icebreakers](https://emanuel-burdej.github.io/icebreakers)**
+
 A browser app for team meetings and workshops. Pick a pack, choose how you want to play, and get people talking.
 
-No accounts, no server. It runs entirely in the browser and keeps your sessions in local storage.
-
-## Run it
-
-Open `index.html`, or serve the folder locally:
-
-```bash
-cd IceBreakers
-python3 -m http.server 8080
-```
-
-Then go to `http://localhost:8080`.
+No accounts, no server. Everything runs in the browser and saves to local storage.
 
 ## What you get
 
-**Card packs** — questions and tasks, from light icebreakers to more personal ones, plus a collaboration pack for team exercises.
+Four card packs, each with a different vibe:
 
-**Play modes** — wheel of fortune, questions one after another, pick from three cards, or a memory game that pairs people up for tasks.
+- **Basic** — easy questions and light tasks to warm up a room.
+- **Advanced** — the same format, but the questions go a bit deeper.
+- **Collaboration** — pair people up and give them something to do together.
+- **Philosopher's Stone** — flags, Latin proverbs, and a Unicorn company logo quiz when you want something different.
 
-**Philosopher's Stone** — flags, Latin proverbs, and a Unicorn company logo quiz.
+How you play is up to you: spin a wheel, flip through questions one by one, pick from three cards, or run a memory game that assigns tasks to pairs. SK, CZ, and EN. Dark mode. Session history if you want to pick up where you left off.
 
-Languages: SK, CZ, EN. Dark mode. Session history if you want to continue later.
+There's also an optional donation pin — if someone skips a card, they can pledge a small amount to a charity instead. Handy for internal events.
+
+## Screenshots
+
+**Available packs**
+
+![Available packs](docs/screenshots/packs.png)
+
+**Pick a mode**
+
+![Select mode](docs/screenshots/modes.png)
+
+**Spinning wheel**
+
+![Spinning wheel](docs/screenshots/wheel.png)
+
+**Question card**
+
+![Question card](docs/screenshots/question.png)
+
+**Collaboration task**
+
+![Collaboration task](docs/screenshots/collaboration.png)
+
+**Country flags**
+
+![Country flags](docs/screenshots/flags.png)
 
 ## Structure
 
