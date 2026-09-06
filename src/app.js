@@ -580,8 +580,8 @@ function updateThemeToggle() {
     if (!btn) return;
     const isLight = state.theme === 'light';
     btn.innerHTML = isLight
-        ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>`
-        : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>`;
+        ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.2 14.05A8.2 8.2 0 0 1 9.95 3.8 8.35 8.35 0 1 0 20.2 14.05z"/></svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.25" fill="currentColor"/><path d="M12 2.75v1.8M12 19.45v1.8M2.75 12h1.8M19.45 12h1.8M5.05 5.05l1.27 1.27M17.68 17.68l1.27 1.27M5.05 18.95l1.27-1.27M17.68 6.32l1.27-1.27" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>`;
     btn.title = isLight ? 'Switch to dark mode' : 'Switch to light mode';
     btn.setAttribute('aria-label', btn.title);
 }

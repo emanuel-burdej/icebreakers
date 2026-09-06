@@ -130,14 +130,28 @@ header {
 }
 
 .lang-select {
-    background: var(--bg);
-    color: var(--text);
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    color: var(--text-dim);
     border: 1px solid var(--border);
-    padding: 5px 10px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
     border-radius: 8px;
     outline: none;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    text-align-last: center;
     cursor: pointer;
+}
+
+.lang-select:hover {
+    color: var(--text);
+    border-color: var(--text-dim);
 }
 
 .header-controls {
@@ -195,23 +209,32 @@ header {
 }
 
 .theme-toggle {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
-    border: 1px solid var(--toggle-border);
-    background: var(--toggle-bg);
-    color: var(--toggle-icon);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
     cursor: pointer;
     transition: 0.2s;
+    padding: 0;
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
 
 .theme-toggle:hover {
-    transform: translateY(-1px);
+    transform: none;
     color: var(--text);
-    border-color: rgba(99, 102, 241, 0.28);
+    border-color: var(--text-dim);
+    background: transparent;
 }
 
 body[data-theme="light"] .dropdown-item:hover,

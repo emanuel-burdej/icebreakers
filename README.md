@@ -17,7 +17,7 @@ Four card packs, each with a different vibe:
 
 How you play is up to you: spin a wheel, flip through questions one by one, pick from three cards, or run a memory game that assigns tasks to pairs. SK, CZ, and EN. Dark mode. Session history if you want to pick up where you left off.
 
-There's also an optional donation pin, if someone skips a card, they can pledge a small amount to a charity instead. Handy for internal events.
+There's also an optional donation pin — if someone skips a card, they can pledge a small amount to a charity instead. Handy for internal events.
 
 ## Screenshots
 
