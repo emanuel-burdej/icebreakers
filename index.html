@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ice Breakers</title>
+    <title>IceBreakers</title>
+    <link rel="icon" href="favicon.svg?v=20261213e" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="src/styles/global.css?v=20260906">
+    <link rel="stylesheet" href="src/styles/global.css?v=20261213d">
     <link rel="stylesheet" href="src/styles/packs.css?v=20260708">
-    <link rel="stylesheet" href="src/styles/card.css?v=20260708">
+    <link rel="stylesheet" href="src/styles/card.css?v=20261213c">
 <link rel="stylesheet" href="/index.css">
 </head>
 
@@ -25,7 +26,7 @@
         </div>
 
         <div class="brand-lockup" onclick="goHome()">
-            <div class="brand-title">Ice Breakers</div>
+            <div class="brand-title">IceBreakers</div>
             <div class="brand-subtitle" data-i18n="startSub">Búrajte ľady štýlovo</div>
         </div>
 
@@ -70,26 +71,29 @@
 
     <main>
         <section id="screen-start" class="screen active">
-            <div class="section-title start-section-title" data-i18n="packsTitle">Dostupné balíčky</div>
-            <div id="packs-container"></div>
+            <section class="pack-library" aria-labelledby="pack-library-title">
+                <h1 id="pack-library-title" class="visually-hidden" data-i18n="packsTitle">Vyberte balíček</h1>
+                <div id="packs-container"></div>
+            </section>
 
-
-            <div id="home-history-section">
-                <div class="section-title section-title-row">
-                    <span><span data-i18n="navHistory">História</span> <span id="history-counter"
-                            class="history-counter"></span></span>
+            <details id="home-history-section" class="history-panel">
+                <summary class="history-summary">
+                    <span data-i18n="navHistory">História</span>
+                    <span id="history-counter" class="history-counter"></span>
+                </summary>
+                <div class="history-panel-body">
                     <div class="dot-menu">
-                        <button class="dot-btn"
+                        <button class="dot-btn" type="button" aria-labelledby="history-clear-label"
                             onclick="event.stopPropagation(); toggleMenu('home-global', true)">⋮</button>
                         <div id="menu-home-global" class="dropdown-content">
                             <div class="dropdown-item dropdown-item-danger" onclick="clearAllHistory()">
-                                <span data-i18n="clearAll">Zmazať všetko</span>
+                                <span id="history-clear-label" data-i18n="clearAll">Zmazať všetko</span>
                             </div>
                         </div>
                     </div>
+                    <div id="home-history-list" class="home-history-list"></div>
                 </div>
-                <div id="home-history-list" class="home-history-list"></div>
-            </div>
+            </details>
         </section>
 
         <section id="screen-mode" class="screen">
@@ -268,7 +272,7 @@
                 <div class="header-btn is-hidden">✕</div>
             </div>
             <div class="glass">
-                <p class="about-copy" data-i18n="aboutText">Ice Breakers je nástroj na budovanie
+                <p class="about-copy" data-i18n="aboutText">IceBreakers je nástroj na budovanie
                     tímov a prehlbovanie vzťahov pomocou zmysluplných otázok a úloh. Navrhnuté pre moderné tímy.</p>
                 <div class="version-line"><span
                         data-i18n="version">Verzia</span> 0.2.0</div>
@@ -311,11 +315,11 @@
             </div>
         </div>
     </div>
-    <script src="src/data/i18n.js?v=20260708c"></script>
+    <script src="src/data/i18n.js?v=20261213"></script>
     <script src="src/data/companies.js?v=20260707d"></script>
     <script src="src/data/packs.js?v=20260707d"></script>
     <script src="src/data/constants.js?v=20260707"></script>
-    <script src="src/app.js?v=20260708d"></script>
+    <script src="src/app.js?v=20261213c"></script>
 <script type="module" src="/index.tsx"></script>
 </body>
 

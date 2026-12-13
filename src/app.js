@@ -965,22 +965,21 @@ function renderHomeHistory() {
         const card = document.createElement('div');
         card.className = 'history-card';
         card.id = `card-home-${key}`;
-        card.style = 'padding: 15px; margin-bottom: 12px; cursor: pointer;';
         card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                        <div onclick="loadFromHistory('${key}')" style="display:flex; align-items:center; gap:12px; flex-grow:1;">
-                            <div style="color:var(--text-dim); opacity:0.6;">${meta.modeIcon}</div>
-                            <div style="flex-grow:1;">
-                                <div style="color:var(--primary); font-weight:700; margin-bottom:4px; text-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);">${meta.title}</div>
-                                <div style="font-size:0.7rem; opacity:0.6;">${meta.packName} • ${meta.modeName} • ${meta.answered}/${meta.total}</div>
-                            </div>
-                        </div>
+                        <button type="button" class="history-resume" onclick="loadFromHistory('${key}')">
+                            <span class="history-mode-icon" aria-hidden="true">${meta.modeIcon}</span>
+                            <span>
+                                <span class="history-title">${meta.title}</span>
+                                <span class="history-meta">${meta.packName} • ${meta.modeName} • ${meta.answered}/${meta.total}</span>
+                            </span>
+                        </button>
                         <div class="dot-menu">
                             <button class="dot-btn" onclick="event.stopPropagation(); toggleMenu('${key}', true)">⋮</button>
                             <div id="menu-${key}" class="dropdown-content">${getHistoryMenuHtml(key, data)}</div>
                         </div>
                     </div>
-                    ${data.note ? `<div style="margin-top:10px; font-size:0.75rem; opacity:0.5; border-top:1px solid var(--border); padding-top:8px;">${data.note}</div>` : ''}
+                    ${data.note ? `<div class="history-note">${data.note}</div>` : ''}
                 `;
         list.appendChild(card);
     });
@@ -1188,27 +1187,18 @@ function renderModeSelection() {
             const name = I18N[state.lang][topic.titleKey];
             const desc = topic.desc[state.lang] || topic.desc.en;
             const icon = getPhilosophersStoneTopicIcon(topic.key, 28);
-            const div = document.createElement('div');
-            div.className = 'glass';
-            div.style = 'padding: 20px; margin-bottom: 12px; cursor: pointer; display: flex; align-items: center; gap: 18px;';
-            div.onclick = () => selectPhilosophersStoneTopic(topic.key);
-            div.innerHTML = `
-                <div style="color: var(--text-dim); opacity: 0.75; flex-shrink: 0; width: 32px; display: flex; align-items: center; justify-content: center;">${icon}</div>
-                <div style="flex-grow: 1;">
-                    <div style="color: var(--text); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px;">
-                        ${name}
-                    </div>
-                    <div style="font-size: 0.75rem; opacity: 0.6; line-height: 1.4;">
-                        ${desc}
-                    </div>
-                </div>
-                <div style="background: var(--primary); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); flex-shrink: 0;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M8 5v14l11-7z" stroke="none" />
-                    </svg>
-                </div>
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'discovery-row mode-row';
+            button.onclick = () => selectPhilosophersStoneTopic(topic.key);
+            button.innerHTML = `
+                <span class="mode-icon" aria-hidden="true">${icon}</span>
+                <span class="discovery-copy">
+                    <span class="discovery-title">${name}</span>
+                    <span class="discovery-desc">${desc}</span>
+                </span>
             `;
-            container.appendChild(div);
+            container.appendChild(button);
         });
         return;
     }
@@ -1217,27 +1207,18 @@ function renderModeSelection() {
     modes.forEach(m => {
         const icon = ICONS[m].replace('width="22"', 'width="28"').replace('height="22"', 'height="28"');
 
-        const div = document.createElement('div');
-        div.className = 'glass';
-        div.style = 'padding: 20px; margin-bottom: 12px; cursor: pointer; display: flex; align-items: center; gap: 18px;';
-        div.onclick = () => selectMode(m);
-        div.innerHTML = `
-                        <div style="color: var(--text-dim); opacity: 0.75; flex-shrink: 0; width: 32px; display: flex; align-items: center; justify-content: center;">${icon}</div>
-                    <div style="flex-grow: 1;">
-                        <div style="color: var(--text); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px;">
-            ${I18N[state.lang][MODE_I18N_KEY[m]]}
-                        </div>
-                        <div style="font-size: 0.75rem; opacity: 0.6; line-height: 1.4;">
-                            ${I18N[state.lang][MODE_DESC_I18N_KEY[m]]}
-                        </div>
-                    </div>
-                    <div style="background: var(--primary); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); flex-shrink: 0;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M8 5v14l11-7z" />
-                        </svg>
-                    </div>
-                `;
-        container.appendChild(div);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'discovery-row mode-row';
+        button.onclick = () => selectMode(m);
+        button.innerHTML = `
+            <span class="mode-icon" aria-hidden="true">${icon}</span>
+            <span class="discovery-copy">
+                <span class="discovery-title">${I18N[state.lang][MODE_I18N_KEY[m]]}</span>
+                <span class="discovery-desc">${I18N[state.lang][MODE_DESC_I18N_KEY[m]]}</span>
+            </span>
+        `;
+        container.appendChild(button);
     });
 }
 
@@ -1428,23 +1409,18 @@ function renderPacks() {
             }).join('<span style="opacity:0.2; margin:0 6px;">|</span>');
         }
 
-        const div = document.createElement('div');
-        div.className = 'glass';
-        div.style = 'cursor: pointer; margin-bottom: 20px; border-left: 4px solid var(--primary); padding: 25px;';
-        div.onclick = () => startNewSession(key);
-        div.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <div style="flex-grow: 1;">
-                            <h3 style="margin-bottom: 5px; font-size: 1.25rem;">${name}</h3>
-                            <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.4;">${sub}</p>
-                            <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; line-height: 1.4;">${modeHtml}</p>
-                        </div>
-                        <div style="background: var(--primary); width: 48px; height: 48px; border-radius: 16px; display:flex; align-items:center; justify-content:center; color: white; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); flex-shrink:0; margin-left:15px;">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        </div>
-                    </div>
-                `;
-        container.appendChild(div);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'discovery-row pack-row';
+        button.onclick = () => startNewSession(key);
+        button.innerHTML = `
+            <span class="discovery-copy">
+                <span class="discovery-title">${name}</span>
+                <span class="discovery-desc">${sub}</span>
+                <span class="pack-modes">${modeHtml}</span>
+            </span>
+        `;
+        container.appendChild(button);
     });
 }
 
@@ -1660,8 +1636,8 @@ function renderGameView(options = {}) {
                         <svg id="wheel-svg" viewBox="0 0 100 100" style="overflow: visible;">
                             <defs>
                                 <radialGradient id="wheel-grad" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" style="stop-color:#4f46e5"/>
-                                    <stop offset="100%" style="stop-color:#7c3aed"/>
+                                    <stop offset="0%" style="stop-color:var(--primary)"/>
+                                    <stop offset="100%" style="stop-color:color-mix(in srgb, var(--primary), black 25%)"/>
                                 </radialGradient>
                             </defs>
                             <circle cx="50" cy="50" r="48" fill="url(#wheel-grad)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
@@ -2873,7 +2849,7 @@ function renderHistoryList() {
                                 <div style="color:var(--text-dim); opacity:0.6;">${meta.modeIcon}</div>
                                 <div style="flex-grow: 1;">
                                     <div style="display:flex; align-items:center; gap:8px;">
-                                        <h5 style="color:var(--primary); cursor:pointer; text-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);" onclick="renameHistoryItem('${key}')">${meta.title}</h5>
+                                        <h5 class="history-title" onclick="renameHistoryItem('${key}')">${meta.title}</h5>
                                     </div>
                                     <p style="font-size:0.7rem; opacity:0.6">${meta.packName} • ${meta.modeName} • ${meta.answered}/${meta.total}</p>
                                 </div>
